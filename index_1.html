@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartAttend | Secure Attendance. Verified Presence. Intelligent Campus.</title>
+  <meta name="description" content="SmartAttend is a multi-layer campus attendance verification system with dynamic QR codes, GPS location checks and registered device authentication.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700&family=Spline+Sans+Mono:wght@500&family=Material+Symbols+Outlined:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --white: #ffffff;
+      --green: #10b981;
+      --green-soft: #ecfdf5;
+      --rose: #f43f5e;
+      --rose-soft: #fff1f2;
+      --slate: #64748b;
+      --slate-light: #94a3b8;
+      --line: #e2e8f0;
+      --bg-soft: #f8fafc;
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-body: 'Instrument Sans', system-ui, sans-serif;
+      --font-mono: 'Spline Sans Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      color: var(--navy);
+      background: var(--white);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 24px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-feature-settings: 'liga';
+      font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+    section { padding: 96px 0; }
+    .section-soft { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .section-dark { background: var(--navy); color: var(--white); }
+
+    .eyebrow {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+    h1, h2, h3 { font-family: var(--font-display); color: var(--navy); }
+    h2 { font-weight: 700; font-size: 36px; line-height: 44px; letter-spacing: -0.72px; }
+    h3 { font-weight: 600; font-size: 18px; line-height: 26px; letter-spacing: -0.18px; }
+    .lead { font-size: 18px; line-height: 28px; color: var(--slate); }
+    .section-head { max-width: 768px; margin: 0 auto 64px; text-align: center; display: grid; gap: 16px; }
+    .section-head.left { text-align: left; margin: 0 0 48px; }
+    .section-head.left .lead { max-width: 672px; }
+
+    .mono { font-family: var(--font-mono); font-weight: 500; font-size: 12px; line-height: 16px; color: var(--slate); }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid var(--line); border-radius: 9999px;
+      padding: 4px 11px; font-size: 11px; font-weight: 600; letter-spacing: 0.44px;
+      background: var(--white); color: var(--navy); white-space: nowrap;
+    }
+    .pill.green { background: var(--green-soft); border-color: var(--green); }
+    .pill.rose { background: var(--rose-soft); border-color: var(--rose); }
+    .pill.blue { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
+    .dot { width: 6px; height: 6px; border-radius: 9999px; background: currentColor; flex: none; }
+    .dot.green { background: var(--green); }
+    .dot.rose { background: var(--rose); }
+
+    .icon-tile {
+      width: 40px; height: 40px; border-radius: 12px;
+      display: grid; place-items: center; flex: none;
+      background: var(--blue-soft); color: var(--blue);
+    }
+    .icon-tile.solid { background: var(--blue); color: var(--white); }
+    .icon-tile.dark { background: var(--navy); color: var(--white); }
+    .icon-tile.white { background: var(--white); border: 1px solid var(--line); color: var(--navy); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-family: var(--font-body); font-weight: 600; font-size: 14px;
+      padding: 12px 24px; border-radius: 8px; border: 1px solid transparent;
+      cursor: pointer; transition: background-color .2s, border-color .2s, color .2s;
+      min-height: 44px;
+    }
+    .btn-primary { background: var(--blue); color: var(--white); box-shadow: 0 1px 1px rgba(0,0,0,.05); }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-secondary { background: var(--white); color: var(--navy); border-color: var(--line); padding: 13px 25px; }
+    .btn-secondary:hover { border-color: var(--slate-light); }
+    .btn .material-symbols-outlined { font-size: 18px; }
+
+    /* Header note: the design has no header or nav, so none is rendered. */
+
+    /* 1. HERO */
+    .hero { padding: 80px 0 96px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .hero-copy { display: grid; gap: 24px; }
+    .hero h1 { font-weight: 700; font-size: 48px; line-height: 56px; letter-spacing: -0.96px; }
+    .hero h1 .accent { color: var(--blue); }
+    .hero .lead { max-width: 620px; }
+    .cta-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; padding-top: 8px; }
+    .trust { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-top: 8px; }
+    .trust span { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--slate); }
+    .trust .material-symbols-outlined { font-size: 16px; color: var(--blue); }
+
+    .mockup-wrap { position: relative; }
+    .browser {
+      background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg);
+      overflow: hidden; box-shadow: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1);
+    }
+    .browser-chrome {
+      background: var(--bg-soft); border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 16px 13px;
+    }
+    .traffic { display: flex; gap: 6px; }
+    .traffic i { width: 10px; height: 10px; border-radius: 9999px; background: var(--line); display: block; }
+    .url {
+      background: var(--white); border: 1px solid var(--line); border-radius: 8px;
+      padding: 5px 13px; font-family: var(--font-mono); font-size: 12px; color: var(--slate);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; max-width: 260px;
+    }
+    .sample-chip { background: var(--blue-soft); color: var(--blue); border-radius: 8px; padding: 2px 8px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .dash { padding: 24px; display: grid; gap: 20px; }
+    .dash-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding-bottom: 17px; border-bottom: 1px solid var(--line); }
+    .dash-head .eyebrow { color: var(--slate); font-size: 11px; letter-spacing: .55px; }
+    .dash-head h4 { font-family: var(--font-display); font-weight: 600; font-size: 20px; letter-spacing: -.2px; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .metric { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px; padding: 13px; display: grid; gap: 4px; }
+    .metric.accent { background: var(--blue-soft); }
+    .metric .label { font-size: 11px; font-weight: 600; color: var(--slate); letter-spacing: .44px; }
+    .metric.accent .label { color: var(--blue); }
+    .metric .value { font-family: var(--font-display); font-weight: 600; font-size: 24px; letter-spacing: -.36px; }
+    .metric.accent .value { color: var(--blue); }
+    .mid-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+    .chart-card { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px; padding: 17px; display: grid; gap: 10px; }
+    .chart-card header, .qr-card header { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; letter-spacing: .24px; }
+    .bars { height: 80px; display: flex; align-items: flex-end; gap: 10px; padding: 0 4px; }
+    .bars span { flex: 1; border-radius: 4px; background: var(--blue-soft); }
+    .bars span.on { background: var(--blue); }
+    .qr-card { background: var(--navy); color: var(--white); border-radius: 12px; padding: 16px; display: grid; justify-items: center; gap: 8px; align-content: start; }
+    .qr-card header { width: 100%; }
+    .qr-card header span:first-child { color: var(--slate-light); }
+    .qr-card header span:last-child { color: var(--green); font-family: var(--font-mono); font-weight: 500; }
+    .qr-box { background: var(--white); padding: 8px; border-radius: 8px; }
+    .qr-card small { font-family: var(--font-mono); font-size: 12px; }
+    .activity { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .activity-head { background: var(--bg-soft); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; padding: 10px 16px 11px; font-size: 12px; font-weight: 600; letter-spacing: .24px; }
+    .activity-head span:last-child { color: var(--slate); font-size: 11px; }
+    .activity-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+    .activity-row:last-child { border-bottom: none; }
+    .person { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .avatar { width: 28px; height: 28px; border-radius: 9999px; background: var(--blue-soft); color: var(--blue); font-size: 12px; font-weight: 600; display: grid; place-items: center; flex: none; }
+    .avatar.rose { background: var(--rose-soft); color: var(--navy); }
+    .person .name { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .person .meta { font-family: var(--font-mono); font-size: 12px; color: var(--slate); }
+    .float {
+      position: absolute; background: var(--white); border: 1px solid var(--line); border-radius: 16px;
+      padding: 11px 15px; display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -2px rgba(0,0,0,.1);
+      z-index: 2;
+    }
+    .float .icon-sm { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; flex: none; }
+    .float strong { display: block; font-size: 12px; font-weight: 600; letter-spacing: .24px; }
+    .float small { display: block; font-family: var(--font-mono); font-size: 12px; color: var(--slate); }
+    .float.qr { top: -16px; left: -16px; }
+    .float.device { bottom: -16px; left: 32px; }
+    .float.location { bottom: -16px; right: 32px; }
+
+    /* 2. PROJECT INTRO */
+    .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 33px; display: grid; gap: 16px; align-content: start; }
+    .card p { font-size: 16px; line-height: 24px; color: var(--slate); }
+    .card.soft { background: var(--bg-soft); }
+
+    /* 3. PROBLEM */
+    .problem-section .section-head.left { margin-bottom: 48px; }
+    .cards-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .problem-card { background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 25px; display: grid; gap: 16px; align-content: start; }
+    .problem-card .icon-tile.white { width: 40px; height: 40px; }
+    .problem-card p { font-size: 14px; line-height: 20px; color: var(--slate); }
+    .problem-card h3 { font-size: 14px; line-height: 20px; }
+
+    /* 4. SOLUTION */
+    .solution-box { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 41px; box-shadow: 0 1px 1px rgba(0,0,0,.05); display: grid; gap: 32px; }
+    .solution-grid { display: grid; grid-template-columns: 1.5fr auto 1fr; gap: 24px; align-items: center; }
+    .layers { display: grid; gap: 16px; }
+    .layer { background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 21px; display: flex; gap: 16px; align-items: flex-start; }
+    .layer .layer-tag { font-family: var(--font-mono); font-weight: 500; font-size: 12px; color: var(--blue); }
+    .layer h3 { margin: 2px 0 4px; }
+    .layer p { font-size: 14px; line-height: 20px; color: var(--slate); }
+    .connector { color: var(--blue); }
+    .connector .material-symbols-outlined { font-size: 24px; }
+    .engine { background: var(--navy); color: var(--white); border-radius: var(--radius-lg); padding: 32px; display: grid; gap: 16px; justify-items: center; text-align: center; }
+    .engine .icon-tile.solid { width: 56px; height: 56px; border-radius: 16px; }
+    .engine .eyebrow { color: var(--slate-light); font-family: var(--font-mono); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: 0; }
+    .engine h3 { color: var(--white); }
+    .engine-rows { width: 100%; border-top: 1px solid var(--navy-2); padding-top: 17px; display: grid; gap: 8px; text-align: left; }
+    .engine-rows div { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; font-weight: 500; }
+    .engine-rows span:first-child { color: var(--slate-light); }
+    .engine-rows span:last-child { color: var(--green); }
+    .solution-note { text-align: center; font-size: 14px; color: var(--slate); padding-top: 25px; border-top: 1px solid var(--line); }
+
+    /* 5. KEY FEATURES (bento) */
+    .bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; }
+    .bento-card { border: 1px solid var(--line); border-radius: var(--radius-md); padding: 25px; display: grid; gap: 20px; align-content: start; background: var(--white); }
+    .bento-card.soft { background: var(--bg-soft); }
+    .bento-card.blue { background: var(--blue-soft); padding: 33px; }
+    .bento-card p { font-size: 16px; line-height: 24px; color: var(--slate); }
+    .bento-card.small p { font-size: 14px; line-height: 20px; }
+    .bento-card h3 { font-size: 20px; line-height: 28px; letter-spacing: -.2px; }
+    .bento-card.small h3 { font-size: 18px; line-height: 26px; }
+    .bento-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .c1 { grid-column: 1 / span 3; grid-row: 1; }
+    .c2 { grid-column: 4 / span 3; grid-row: 1; }
+    .c3 { grid-column: 1 / span 2; grid-row: 2; }
+    .c4 { grid-column: 3 / span 4; grid-row: 2; }
+    .c5 { grid-column: 1 / span 3; grid-row: 3; }
+    .c6 { grid-column: 4 / span 3; grid-row: 3; }
+    .c7 { grid-column: 1 / span 3; grid-row: 4; }
+    .c8 { grid-column: 4 / span 3; grid-row: 4; }
+    .mini-card { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 17px; display: flex; align-items: center; gap: 16px; justify-content: space-between; }
+    .mini-card .left { display: flex; align-items: center; gap: 16px; }
+    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .stat { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px; padding: 13px; display: grid; gap: 4px; }
+    .stat small { font-size: 11px; font-weight: 600; color: var(--slate); letter-spacing: .44px; }
+    .stat strong { font-family: var(--font-display); font-weight: 600; font-size: 18px; letter-spacing: -.18px; }
+    .stat.green { background: var(--green-soft); border-color: var(--green); }
+    .stat.rose { background: var(--rose-soft); border-color: var(--rose); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px; padding: 5px 11px; font-size: 11px; font-weight: 600; letter-spacing: .44px; }
+    .bars-mini { display: flex; align-items: flex-end; gap: 8px; height: 40px; }
+    .bars-mini span { flex: 1; background: var(--blue-soft); border-radius: 4px; }
+    .bars-mini span.on { background: var(--blue); }
+    .history-row { display: flex; align-items: center; gap: 16px; }
+    .history-row p { font-size: 14px !important; line-height: 20px !important; }
+
+    /* 6. HOW IT WORKS */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .step { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 25px; display: grid; gap: 12px; align-content: start; }
+    .step-num { width: 40px; height: 40px; border-radius: 9999px; background: var(--blue); color: var(--white); display: grid; place-items: center; font-weight: 600; font-size: 14px; }
+    .step-num.dark { background: var(--navy); }
+    .step h3 { font-size: 18px; }
+    .step p { font-size: 14px; line-height: 20px; color: var(--slate); }
+
+    /* 7. SECURITY (dark) */
+    .security-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: center; }
+    .shield-stage { display: grid; justify-items: center; gap: 24px; }
+    .shield-box { background: var(--navy-2); border: 1px solid var(--slate-light); border-radius: var(--radius-lg); width: 224px; height: 224px; display: grid; place-items: center; padding: 33px; }
+    .shield-box svg { width: 158px; height: 158px; }
+    .shield-caption { max-width: 384px; text-align: center; font-size: 14px; line-height: 20px; color: var(--slate-light); }
+    .security-copy { display: grid; gap: 32px; }
+    .security-copy h2 { color: var(--white); }
+    .security-copy .lead { color: var(--slate-light); }
+    .sec-blocks { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .sec-block { background: var(--navy-2); border: 1px solid var(--slate-light); border-radius: var(--radius-md); padding: 21px; display: flex; gap: 16px; align-items: flex-start; min-height: 126px; }
+    .sec-block .material-symbols-outlined { color: var(--green); }
+    .sec-block h3 { color: var(--white); font-size: 14px; line-height: 20px; margin-bottom: 4px; }
+    .sec-block p { color: var(--slate-light); font-size: 14px; line-height: 20px; }
+
+    /* 8. TECHNOLOGY */
+    .tech-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 16px; }
+    .tech-card { background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 21px 14px 41px; display: grid; justify-items: center; gap: 8px; text-align: center; }
+    .tech-card .material-symbols-outlined { color: var(--blue); font-size: 24px; }
+    .tech-card strong { font-size: 14px; line-height: 20px; font-weight: 600; }
+    .tech-card small { font-family: var(--font-mono); font-size: 12px; color: var(--slate); }
+
+    /* 9. BENEFITS */
+    .benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+    .benefit { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 33px; display: grid; gap: 24px; align-content: start; }
+    .benefit.highlight { border: 2px solid var(--blue); padding: 33px; box-shadow: 0 1px 1px rgba(0,0,0,.05); }
+    .benefit-top { display: flex; justify-content: space-between; align-items: center; }
+    .benefit h3 { font-size: 24px; line-height: 32px; letter-spacing: -.36px; }
+    .benefit ul { list-style: none; display: grid; gap: 10px; }
+    .benefit li { display: flex; gap: 8px; align-items: center; font-size: 14px; line-height: 20px; color: var(--slate); }
+    .benefit li .material-symbols-outlined { font-size: 16px; color: var(--green); }
+    .benefit-foot { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px; padding: 13px; display: flex; justify-content: space-between; align-items: center; }
+    .benefit.highlight .benefit-foot { background: var(--blue-soft); }
+    .benefit-foot strong { font-size: 12px; font-weight: 600; letter-spacing: .24px; }
+    .benefit-foot span:last-child { font-family: var(--font-mono); font-size: 12px; color: var(--slate); }
+    .benefit.highlight .benefit-foot span:last-child { color: var(--blue); }
+    .role-pill { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 9999px; padding: 4px 11px; font-size: 11px; font-weight: 600; letter-spacing: .44px; }
+    .role-pill.blue { background: var(--blue-soft); color: var(--blue); border-color: var(--line); }
+
+    /* 10. CTA */
+    .cta-wrap { padding: 96px 48px; background: var(--white); }
+    .cta-box {
+      background: var(--blue-soft); border: 1px solid var(--line); border-radius: var(--radius-lg);
+      padding: 57px; max-width: 1184px; margin: 0 auto;
+      display: grid; grid-template-columns: 7fr 5fr; gap: 32px; align-items: center;
+    }
+    .cta-copy { display: grid; gap: 20px; }
+    .cta-copy h2 { font-size: 36px; }
+    .cta-copy .lead { max-width: 640px; }
+    .checklist-card { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 21px; box-shadow: 0 1px 1px rgba(0,0,0,.05); display: grid; gap: 12px; }
+    .checklist-head { display: flex; justify-content: space-between; padding-bottom: 13px; border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 600; letter-spacing: .24px; }
+    .checklist-head span:last-child { color: var(--blue); font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: 0; }
+    .check-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; font-size: 14px; }
+
+    /* Illustrative-only labels */
+    .sample-note { font-size: 11px; font-weight: 600; color: var(--slate); letter-spacing: .44px; }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .container { padding: 0 32px; }
+      .cards-4 { grid-template-columns: repeat(2, 1fr); }
+      .tech-grid { grid-template-columns: repeat(4, 1fr); }
+      .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .c1, .c2, .c3, .c4, .c5, .c6, .c7, .c8 { grid-column: auto; grid-row: auto; }
+      .c4 { grid-column: 1 / -1; }
+    }
+    @media (max-width: 960px) {
+      section { padding: 72px 0; }
+      h2, .cta-copy h2 { font-size: 30px; line-height: 38px; }
+      .hero h1 { font-size: 40px; line-height: 48px; }
+      .hero-grid, .security-grid, .cta-box, .mid-row { grid-template-columns: 1fr; }
+      .solution-grid { grid-template-columns: 1fr; }
+      .connector { justify-self: center; transform: rotate(90deg); }
+      .cards-3, .steps, .benefits { grid-template-columns: 1fr; }
+      .float.qr { left: 8px; }
+      .float.device, .float.location { bottom: -12px; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 20px; }
+      section { padding: 56px 0; }
+      .cta-wrap { padding: 56px 20px; }
+      .cta-box { padding: 28px; }
+      h2 { font-size: 26px; line-height: 34px; }
+      .hero { padding: 48px 0 64px; }
+      .hero h1 { font-size: 34px; line-height: 42px; }
+      .section-head { margin-bottom: 40px; }
+      .cards-4, .tech-grid, .bento { grid-template-columns: 1fr; }
+      .sec-blocks, .stat-row, .metrics { grid-template-columns: 1fr; }
+      .dash { padding: 16px; }
+      .float { display: none; }
+      .browser-chrome .url { display: none; }
+      .solution-box { padding: 22px; }
+      .engine { padding: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. HERO -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="pill blue" style="width:max-content;"><span class="dot"></span>SMART ATTENDANCE. SMARTER CAMPUS.</span>
+        <h1 id="hero-title">Attendance, <span class="accent">Verified</span>. Campus Management, Simplified.</h1>
+        <p class="lead">A smarter way to manage campus attendance through dynamic QR verification, GPS-based location checks and registered device authentication. Making attendance more transparent, reliable and easier to manage.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#how-it-works">Explore the Platform <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+          <a class="btn btn-secondary" href="#how-it-works">See How It Works</a>
+        </div>
+        <div class="trust">
+          <span><span class="material-symbols-outlined" aria-hidden="true">verified_user</span>Secure verification.</span>
+          <span><span class="material-symbols-outlined" aria-hidden="true">visibility</span>Real-time visibility.</span>
+          <span><span class="material-symbols-outlined" aria-hidden="true">school</span>Smarter attendance.</span>
+        </div>
+      </div>
+
+      <div class="mockup-wrap">
+        <div class="float qr">
+          <div class="icon-sm" style="background:var(--green-soft);color:var(--navy);"><span class="material-symbols-outlined" aria-hidden="true">qr_code_2</span></div>
+          <div><strong>QR Verified</strong><small>Token valid</small></div>
+        </div>
+
+        <div class="browser" role="img" aria-label="Sample SmartAttend session dashboard preview">
+          <div class="browser-chrome">
+            <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="url">app.smartattend.campus/session</div>
+            <span class="sample-chip">Sample UI Preview</span>
+          </div>
+          <div class="dash">
+            <div class="dash-head">
+              <div>
+                <p class="eyebrow">Attendance Overview</p>
+                <h4>CS-301 · Distributed Systems</h4>
+              </div>
+              <span class="pill green"><span class="dot green"></span>Active Session #14</span>
+            </div>
+
+            <div class="metrics">
+              <div class="metric"><span class="label">Total Students</span><span class="value">120</span></div>
+              <div class="metric"><span class="label">Present Students</span><span class="value">112</span></div>
+              <div class="metric accent"><span class="label">Attendance %</span><span class="value">93.3%</span></div>
+            </div>
+
+            <div class="mid-row">
+              <div class="chart-card">
+                <header><span>Session Check-in Trend</span><span class="mono">09:00–09:15</span></header>
+                <div class="bars" aria-hidden="true">
+                  <span style="height:30%"></span>
+                  <span style="height:42%"></span>
+                  <span class="on" style="height:70%"></span>
+                  <span class="on" style="height:90%"></span>
+                  <span class="on" style="height:65%"></span>
+                  <span style="height:45%"></span>
+                  <span style="height:30%"></span>
+                  <span style="height:12%"></span>
+                </div>
+              </div>
+              <div class="qr-card">
+                <header><span>Dynamic QR</span><span>00:28</span></header>
+                <div class="qr-box" aria-hidden="true">
+                  <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+                    <rect x="2" y="2" width="20" height="20" fill="#0f172a"/><rect x="6" y="6" width="12" height="12" fill="#fff"/><rect x="9" y="9" width="6" height="6" fill="#0f172a"/>
+                    <rect x="34" y="2" width="20" height="20" fill="#0f172a"/><rect x="38" y="6" width="12" height="12" fill="#fff"/><rect x="41" y="9" width="6" height="6" fill="#0f172a"/>
+                    <rect x="2" y="34" width="20" height="20" fill="#0f172a"/><rect x="6" y="38" width="12" height="12" fill="#fff"/><rect x="9" y="41" width="6" height="6" fill="#0f172a"/>
+                    <rect x="28" y="28" width="5" height="5" fill="#0f172a"/><rect x="36" y="36" width="5" height="5" fill="#0f172a"/><rect x="44" y="28" width="5" height="5" fill="#0f172a"/><rect x="28" y="44" width="5" height="5" fill="#0f172a"/><rect x="48" y="48" width="5" height="5" fill="#0f172a"/>
+                  </svg>
+                </div>
+                <small>Rotates every 30s</small>
+              </div>
+            </div>
+
+            <div class="activity">
+              <div class="activity-head"><span>Recent Attendance Activity</span><span>Illustrative sample</span></div>
+              <div class="activity-row">
+                <div class="person"><span class="avatar">AR</span><div><div class="name">Aarav Rao · #24018</div><div class="meta">09:04:12 · Device + GPS</div></div></div>
+                <span class="pill green"><span class="dot green"></span>Verified</span>
+              </div>
+              <div class="activity-row">
+                <div class="person"><span class="avatar">MK</span><div><div class="name">Maya Kulkarni · #24042</div><div class="meta">09:04:39 · Device + GPS</div></div></div>
+                <span class="pill green"><span class="dot green"></span>Verified</span>
+              </div>
+              <div class="activity-row">
+                <div class="person"><span class="avatar rose">DL</span><div><div class="name">Devansh Lal · #24075</div><div class="meta">09:05:04 · Geofence Check</div></div></div>
+                <span class="pill rose"><span class="dot rose"></span>Outside Radius</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="float device">
+          <div class="icon-sm" style="background:var(--green-soft);"><span class="material-symbols-outlined" aria-hidden="true">smartphone</span></div>
+          <div><strong>Device Verified</strong><small>Registered ID</small></div>
+        </div>
+        <div class="float location">
+          <div class="icon-sm" style="background:var(--blue-soft);color:var(--blue);"><span class="material-symbols-outlined" aria-hidden="true">location_on</span></div>
+          <div><strong>Location Check</strong><small>Within radius</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PROJECT INTRODUCTION -->
+  <section class="section-soft" aria-labelledby="intro-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Introducing SmartAttend</p>
+        <h2 id="intro-title">A Better Way to Manage Campus Attendance</h2>
+        <p class="lead">Traditional attendance management can be time-consuming and difficult to monitor. SmartAttend brings attendance verification into one unified digital platform, helping students, teachers and administrators manage attendance with greater clarity and convenience.</p>
+      </div>
+      <div class="cards-3">
+        <article class="card">
+          <div class="icon-tile"><span class="material-symbols-outlined" aria-hidden="true">school</span></div>
+          <h3>For Students</h3>
+          <p>A simple and transparent way to verify attendance, track records and stay informed about attendance status.</p>
+        </article>
+        <article class="card">
+          <div class="icon-tile"><span class="material-symbols-outlined" aria-hidden="true">co_present</span></div>
+          <h3>For Teachers</h3>
+          <p>Start attendance sessions, monitor student participation and access attendance records through one organized dashboard.</p>
+        </article>
+        <article class="card">
+          <div class="icon-tile"><span class="material-symbols-outlined" aria-hidden="true">admin_panel_settings</span></div>
+          <h3>For Administrators</h3>
+          <p>Manage users, monitor institutional attendance and access centralized administrative information.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PROBLEM STATEMENT -->
+  <section class="problem-section" aria-labelledby="problem-title">
+    <div class="container">
+      <div class="section-head left">
+        <p class="eyebrow">The Challenge</p>
+        <h2 id="problem-title">Traditional Attendance Wasn't Built for Today's Campus</h2>
+        <p class="lead">Manual attendance processes can create unnecessary delays, administrative work and opportunities for attendance manipulation.</p>
+      </div>
+      <div class="cards-4">
+        <article class="problem-card">
+          <div class="icon-tile white"><span class="material-symbols-outlined" aria-hidden="true">person_off</span></div>
+          <h3>Proxy Attendance</h3>
+          <p>Traditional processes can make it difficult to confirm whether the actual student is present.</p>
+        </article>
+        <article class="problem-card">
+          <div class="icon-tile white"><span class="material-symbols-outlined" aria-hidden="true">schedule</span></div>
+          <h3>Time-Consuming Processes</h3>
+          <p>Manual attendance recording consumes valuable classroom time.</p>
+        </article>
+        <article class="problem-card">
+          <div class="icon-tile white"><span class="material-symbols-outlined" aria-hidden="true">visibility_off</span></div>
+          <h3>Limited Visibility</h3>
+          <p>Teachers and administrators may struggle to monitor attendance information efficiently.</p>
+        </article>
+        <article class="problem-card">
+          <div class="icon-tile white"><span class="material-symbols-outlined" aria-hidden="true">folder_off</span></div>
+          <h3>Scattered Records</h3>
+          <p>Maintaining and reviewing attendance records across different classes can become complicated.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PROPOSED SOLUTION -->
+  <section class="section-soft" aria-labelledby="solution-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The Smarter Approach</p>
+        <h2 id="solution-title">More Than a QR Scan. A Multi-Layer Attendance Verification System.</h2>
+        <p class="lead">SmartAttend combines multiple verification mechanisms to make attendance submission more accountable. QR codes, location verification and registered devices work together through backend-controlled verification.</p>
+      </div>
+      <div class="solution-box">
+        <div class="solution-grid">
+          <div class="layers">
+            <div class="layer">
+              <div class="icon-tile"><span class="material-symbols-outlined" aria-hidden="true">qr_code_2</span></div>
+              <div>
+                <span class="layer-tag">Layer 1</span>
+                <h3>Dynamic QR Verification</h3>
+                <p>Time-sensitive QR-based attendance session verification.</p>
+              </div>
+            </div>
+            <div class="layer">
+              <div class="icon-tile"><span class="material-symbols-outlined" aria-hidden="true">location_on</span></div>
+              <div>
+                <span class="layer-tag">Layer 2</span>
+                <h3>GPS Location Verification</h3>
+                <p>Checks whether the student's reported location meets the configured attendance requirements.</p>
+              </div>
+            </div>
+            <div class="layer">
+              <div class="icon-tile"><span class="material-symbols-outlined" aria-hidden="true">smartphone</span></div>
+              <div>
+                <span class="layer-tag">Layer 3</span>
+                <h3>Registered Device Verification</h3>
+                <p>Checks whether attendance is submitted through the student's registered device.</p>
+              </div>
+            </div>
+          </div>
+          <div class="connector" aria-hidden="true"><span class="material-symbols-outlined">arrow_forward</span></div>
+          <div class="engine">
+            <div class="icon-tile solid"><span class="material-symbols-outlined" aria-hidden="true">verified_user</span></div>
+            <span class="eyebrow">Backend Core</span>
+            <h3>Attendance Verification Engine</h3>
+            <div class="engine-rows">
+              <div><span>QR Session Check</span><span>Evaluated</span></div>
+              <div><span>Geofence Rule</span><span>Evaluated</span></div>
+              <div><span>Device Binding</span><span>Evaluated</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="solution-note">A verification decision is made by the backend using the configured security rules.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. KEY FEATURES (BENTO) -->
+  <section aria-labelledby="features-title">
+    <div class="container">
+      <div class="section-head left">
+        <p class="eyebrow">Powerful Features</p>
+        <h2 id="features-title">Everything Your Campus Needs for Smarter Attendance</h2>
+        <p class="lead">A connected attendance platform designed to simplify classroom processes while supporting transparent and secure verification.</p>
+      </div>
+      <div class="bento">
+        <!-- Card 1 -->
+        <article class="bento-card blue c1">
+          <div class="bento-head">
+            <div class="icon-tile solid"><span class="material-symbols-outlined" aria-hidden="true">qr_code_2</span></div>
+            <span class="pill blue">Expires in 30s</span>
+          </div>
+          <h3>Dynamic QR Verification</h3>
+          <p>Teacher-controlled attendance sessions with dynamic QR codes and expiration-based verification.</p>
+          <div class="mini-card">
+            <div class="left">
+              <div class="icon-tile white" style="width:48px;height:48px;"><span class="material-symbols-outlined" aria-hidden="true">qr_code_2</span></div>
+              <div><strong style="font-size:14px;">Session Token #884-A</strong><small class="mono" style="display:block;">Auto-refresh enabled</small></div>
+            </div>
+            <span class="material-symbols-outlined" aria-hidden="true" style="color:var(--blue);">sync</span>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="bento-card soft c2">
+          <div class="bento-head">
+            <div class="icon-tile white"><span class="material-symbols-outlined" aria-hidden="true">location_on</span></div>
+            <span class="pill">Radius Check</span>
+          </div>
+          <h3>GPS Location Verification</h3>
+          <p>Location-based verification helps determine whether attendance is submitted within the configured campus or classroom attendance radius.</p>
+          <div class="mini-card">
+            <div class="left">
+              <div class="icon-tile white" style="border-color:var(--blue);border-radius:9999px;width:48px;height:48px;"><span class="material-symbols-outlined" aria-hidden="true" style="color:var(--blue);">location_on</span></div>
+              <div><strong style="font-size:14px;">Hall B · Geofence Zone</strong><small class="mono" style="display:block;">Configured campus boundary</small></div>
+            </div>
+            <span class="pill green">In Zone</span>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="bento-card soft small c3">
+          <div class="icon-tile white"><span class="material-symbols-outlined" aria-hidden="true">smartphone</span></div>
+          <h3>Registered Device Verification</h3>
+          <p>Registered student devices provide an additional verification layer during attendance submission.</p>
+          <div class="mini-card" style="padding:13px;">
+            <span class="mono" style="color:var(--navy);">Device ID #4F92</span>
+            <span class="pill green">Bound</span>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="bento-card small c4">
+          <div style="display:grid;gap:8px;">
+            <div class="icon-tile"><span class="material-symbols-outlined" aria-hidden="true">monitoring</span></div>
+            <h3>Real-Time Attendance Monitoring</h3>
+            <p>Teachers can monitor attendance submissions and review session activity from one dashboard.</p>
+          </div>
+          <div class="stat-row">
+            <div class="stat green"><small>Verified</small><strong>112 / 120</strong></div>
+            <div class="stat"><small>Pending</small><strong>5</strong></div>
+            <div class="stat rose"><small>Flagged</small><strong>3</strong></div>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="bento-card small c5">
+          <div class="bento-head" style="justify-content:flex-start;">
+            <div class="icon-tile"><span class="material-symbols-outlined" aria-hidden="true">lock</span></div>
+            <h3>Secure Authentication</h3>
+          </div>
+          <p>Role-based access provides separate experiences for students, teachers and administrators.</p>
+          <div class="tag-row">
+            <span class="tag">Student Role</span>
+            <span class="tag">Teacher Role</span>
+            <span class="tag">Admin Role</span>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="bento-card c6">
+          <div class="bento-head">
+            <div style="display:flex;align-items:center;gap:16px;">
+              <div class="icon-tile"><span class="material-symbols-outlined" aria-hidden="true">analytics</span></div>
+              <h3>Attendance Analytics</h3>
+            </div>
+            <span class="mono" style="color:var(--blue);">Weekly Summary</span>
+          </div>
+          <p>Organized attendance records and visual summaries help teachers and administrators understand attendance patterns.</p>
+          <div class="bars-mini" aria-hidden="true">
+            <span style="height:50%"></span>
+            <span style="height:70%"></span>
+            <span class="on" style="height:90%"></span>
+            <span class="on" style="height:80%"></span>
+            <span style="height:60%"></span>
+          </div>
+        </article>
+
+        <!-- Card 7 -->
+        <article class="bento-card soft small c7 history-row" style="grid-template-columns:auto 1fr;align-items:center;">
+          <div class="icon-tile white"><span class="material-symbols-outlined" aria-hidden="true">history</span></div>
+          <div style="display:grid;gap:4px;">
+            <h3>Attendance History</h3>
+            <p>Students and teachers can review attendance records and relevant session information.</p>
+          </div>
+        </article>
+
+        <!-- Card 8 -->
+        <article class="bento-card soft small c8 history-row" style="grid-template-columns:auto 1fr;align-items:center;">
+          <div class="icon-tile white"><span class="material-symbols-outlined" aria-hidden="true">shield</span></div>
+          <div style="display:grid;gap:4px;">
+            <h3>Security Monitoring</h3>
+            <p>Support administrative monitoring through security alerts and audit records.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. HOW IT WORKS -->
+  <section class="section-soft" id="how-it-works" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Simple. Verified. Organized.</p>
+        <h2 id="how-title">Attendance Verification in a Few Simple Steps</h2>
+        <p class="lead">A straightforward workflow that connects teachers and students through a controlled attendance verification process.</p>
+      </div>
+      <ol class="steps" style="list-style:none;">
+        <li class="step">
+          <div class="step-num">1</div>
+          <h3>Teacher Starts a Session</h3>
+          <p>The teacher selects the assigned class and subject and starts an attendance session.</p>
+        </li>
+        <li class="step">
+          <div class="step-num">2</div>
+          <h3>Dynamic QR Code Is Generated</h3>
+          <p>The system provides a time-sensitive QR code for the active attendance session.</p>
+        </li>
+        <li class="step">
+          <div class="step-num">3</div>
+          <h3>Student Scans the QR Code</h3>
+          <p>The student accesses the attendance scanner through their registered device.</p>
+        </li>
+        <li class="step">
+          <div class="step-num">4</div>
+          <h3>Verification Takes Place</h3>
+          <p>The backend evaluates QR validity, location requirements and device verification.</p>
+        </li>
+        <li class="step">
+          <div class="step-num">5</div>
+          <h3>Attendance Result</h3>
+          <p>The student receives the attendance submission result based on the verification decision.</p>
+        </li>
+        <li class="step">
+          <div class="step-num dark">6</div>
+          <h3>Teacher Monitors Attendance</h3>
+          <p>The teacher reviews attendance submissions and session activity through the dashboard.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 7. SECURITY AND VERIFICATION (dark) -->
+  <section class="section-dark" aria-labelledby="security-title">
+    <div class="container security-grid">
+      <div class="shield-stage">
+        <div class="shield-box" aria-hidden="true">
+          <svg viewBox="0 0 158 158" fill="none">
+            <path d="M79 14 L134 34 V80 C134 112 110 136 79 146 C48 136 24 112 24 80 V34 Z" stroke="#2563eb" stroke-width="4" fill="#1e293b"/>
+            <path d="M58 80 L74 96 L102 66" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="shield-caption">Each attendance submission is evaluated through the configured verification rules before the backend records the result.</p>
+      </div>
+
+      <div class="security-copy">
+        <div style="display:grid;gap:16px;">
+          <p class="eyebrow">Built Around Verification</p>
+          <h2 id="security-title">Attendance You Can Verify. Records You Can Review.</h2>
+          <p class="lead">SmartAttend is designed around multiple verification layers that help make attendance management more accountable.</p>
+        </div>
+        <div class="sec-blocks">
+          <div class="sec-block">
+            <span class="material-symbols-outlined" aria-hidden="true">qr_code_2</span>
+            <div><h3>Dynamic QR Session Validation</h3><p>Tokens expire on a short timer tied to the active session.</p></div>
+          </div>
+          <div class="sec-block">
+            <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+            <div><h3>GPS-Based Location Checks</h3><p>Compares reported coordinates against the configured classroom radius.</p></div>
+          </div>
+          <div class="sec-block">
+            <span class="material-symbols-outlined" aria-hidden="true">smartphone</span>
+            <div><h3>Registered Device Verification</h3><p>Confirms submissions originate from the student's linked device.</p></div>
+          </div>
+          <div class="sec-block">
+            <span class="material-symbols-outlined" aria-hidden="true">dns</span>
+            <div><h3>Backend-Controlled Attendance Decisions</h3><p>Server-side rule evaluation determines the recorded attendance status.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. TECHNOLOGY STACK -->
+  <section aria-labelledby="tech-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Powered by Technology</p>
+        <h2 id="tech-title">A Modern Foundation for Campus Management</h2>
+        <p class="lead">Built around a modern application architecture designed to connect the user interface, backend services, authentication and attendance data.</p>
+      </div>
+      <div class="tech-grid">
+        <div class="tech-card"><span class="material-symbols-outlined" aria-hidden="true">web</span><strong>Frontend</strong><small>UI Layer · TBD</small></div>
+        <div class="tech-card"><span class="material-symbols-outlined" aria-hidden="true">dns</span><strong>Backend</strong><small>API Layer · TBD</small></div>
+        <div class="tech-card"><span class="material-symbols-outlined" aria-hidden="true">lock</span><strong>Authentication</strong><small>RBAC · TBD</small></div>
+        <div class="tech-card"><span class="material-symbols-outlined" aria-hidden="true">database</span><strong>Database</strong><small>Records · TBD</small></div>
+        <div class="tech-card"><span class="material-symbols-outlined" aria-hidden="true">share_location</span><strong>Location Services</strong><small>GPS API · TBD</small></div>
+        <div class="tech-card"><span class="material-symbols-outlined" aria-hidden="true">qr_code_2</span><strong>QR Verification</strong><small>Token · TBD</small></div>
+        <div class="tech-card"><span class="material-symbols-outlined" aria-hidden="true">analytics</span><strong>Reporting &amp; Integrations</strong><small>Export · TBD</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. BENEFITS -->
+  <section class="section-soft" aria-labelledby="benefits-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Designed for Everyone</p>
+        <h2 id="benefits-title">One Platform. Three Roles. A Smarter Campus.</h2>
+      </div>
+      <div class="benefits">
+        <article class="benefit">
+          <div class="benefit-top">
+            <div class="icon-tile white"><span class="material-symbols-outlined" aria-hidden="true">school</span></div>
+            <span class="role-pill">Role 01</span>
+          </div>
+          <h3>Students</h3>
+          <ul>
+            <li><span class="material-symbols-outlined" aria-hidden="true">check_circle</span>Simple attendance submission.</li>
+            <li><span class="material-symbols-outlined" aria-hidden="true">check_circle</span>Attendance history.</li>
+            <li><span class="material-symbols-outlined" aria-hidden="true">check_circle</span>Subject-wise attendance visibility.</li>
+            <li><span class="material-symbols-outlined" aria-hidden="true">check_circle</span>Registered device status.</li>
+            <li><span class="material-symbols-outlined" aria-hidden="true">check_circle</span>Attendance correction requests.</li>
+          </ul>
+          <div class="benefit-foot"><strong>Device Status</strong><span class="pill green" style="font-size:11px;">Registered</span></div>
+        </article>
+
+        <article class="benefit highlight">
+          <div class="benefit-top">
+            <div class="icon-tile solid"><span class="material-symbols-outlined" aria-hidden="true">co_present</span></div>
+            <span class="role-pill blue">Role 02</span>
+          </div>
+          <h3>Teachers</h3>
+          <ul>
+            <li><span class="material-symbols-outlined" aria-hidden="true">check_circle</span>Teacher-controlled sessions.</li>
+            <li><span class="material-symbols-outlined" aria-hidden="true">check_circle</span>QR-based attendance.</li>
+            <li><span class="material-symbols-outlined" aria-hidden="true">check_circle</span>Live attendance monitoring.</li>
+            <li><span class="material-symbols-outlined" aria-hidden="true">check_circle</span>Student attendance records.</li>
+            <li><span class="material-symbols-outlined" aria-hidden="true">check_circle</span>Attendance reports.</li>
+          </ul>
+          <div class="benefit-foot"><strong>Active Session</strong><span>QR + GPS Live</span></div>
+        </article>
+
+        <article class="benefit">
+          <div class="benefit-top">
+            <div class="icon-tile dark"><span class="material-symbols-outlined" aria-hidden="true">admin_panel_settings</span></div>
+            <span class="role-pill">Role 03</span>
+          </div>
+          <h3>Administrators</h3>
+          <ul>
+            <li><span class="material-symbols-outlined" aria-hidden="true">check_circle</span>Centralized user management.</li>
+            <li><span class="material-symbols-outlined" aria-hidden="true">check_circle</span>Student and teacher management.</li>
+            <li><span class="material-symbols-outlined" aria-hidden="true">check_circle</span>Attendance configuration.</li>
+            <li><span class="material-symbols-outlined" aria-hidden="true">check_circle</span>Security monitoring.</li>
+            <li><span class="material-symbols-outlined" aria-hidden="true">check_circle</span>Institutional reporting.</li>
+          </ul>
+          <div class="benefit-foot"><strong>Audit &amp; Rules</strong><span>Centralized</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. FINAL CALL TO ACTION -->
+  <div class="cta-wrap">
+    <div class="cta-box">
+      <div class="cta-copy">
+        <h2>Ready for a Smarter Way to Manage Attendance?</h2>
+        <p class="lead">Explore a more organized approach to campus attendance with multi-layer verification and role-based attendance management.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#how-it-works">Explore SmartAttend <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+          <a class="btn btn-secondary" href="#top">Get Started</a>
+        </div>
+      </div>
+      <div class="checklist-card" aria-label="Verification checklist">
+        <div class="checklist-head"><span>Verification Checklist</span><span>Backend Rules</span></div>
+        <div class="check-row"><span>1. Dynamic QR Session</span><span class="pill green">Active</span></div>
+        <div class="check-row"><span>2. GPS Radius Check</span><span class="pill green">Configured</span></div>
+        <div class="check-row"><span>3. Registered Device</span><span class="pill green">Required</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*
+     * Google Apps Script endpoint for form responses (Code.gs).
+     * This endpoint only stores form submissions. It is not used to verify attendance.
+     */
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzlTGLCIoMFfcrUG5ibAgHblWycsuuWkBqQlg6aSJWB7gAQdMJscO_sRfLARM20fXFL/exec';
+
+    /**
+     * Sends a lead submission (name, email, phone) to the Apps Script.
+     * Uses GET with mode "no-cors" so it also works when this file is opened via file://.
+     * With no-cors the response is opaque, so a resolved promise only means the request was sent;
+     * it does not confirm the spreadsheet row was written.
+     *
+     * Call this from a form submit handler once a lead form section is added to the page.
+     */
+    function submitLead({ name, email, phone }) {
+      const url = SCRIPT_URL + '?' + new URLSearchParams({ name, email, phone });
+      return fetch(url, { method: 'GET', mode: 'no-cors' })
+        .then(() => true)
+        .catch(() => false);
+    }
+  </script>
+</body>
+</html>
